@@ -1,0 +1,164 @@
+/* ====== Thème LM.Coupes ====== */
+:root {
+  --max: 900px;
+  --rouge-fonce: #5a0a0a;
+  --rouge: #a80d0d;
+  --noir: #111;
+  --blanc: #f5f5f5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  background: radial-gradient(circle at top left, #770000, #2b0000 70%);
+  color: var(--blanc);
+  min-height: 100vh;
+}
+
+/* ====== HEADER ====== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(5px);
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+  box-shadow: 0 2px 10px rgba(255,255,255,0.1);
+}
+
+header h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--blanc);
+  text-shadow: 0 0 10px rgba(255,255,255,0.3);
+}
+
+nav a {
+  margin-left: 1rem;
+  text-decoration: none;
+  color: var(--blanc);
+  transition: color 0.2s, text-shadow 0.3s;
+}
+nav a:hover {
+  color: var(--rouge);
+  text-shadow: 0 0 10px var(--rouge);
+}
+
+/* ====== CONTENEUR GÉNÉRAL ====== */
+.container {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* ====== SECTION HERO ====== */
+#hero {
+  text-align: center;
+  padding: 3rem 1rem;
+  background: linear-gradient(145deg, rgba(168,13,13,0.3), rgba(0,0,0,0.4));
+  border-radius: 1rem;
+  box-shadow: 0 0 25px rgba(255,255,255,0.05);
+}
+
+#hero h2 {
+  font-size: 2rem;
+  color: var(--blanc);
+  text-shadow: 0 0 12px rgba(255,255,255,0.3);
+}
+
+#hero p {
+  color: #eee;
+  margin-bottom: 1rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.2rem;
+  border-radius: 0.75rem;
+  background: var(--rouge);
+  color: var(--blanc);
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+.btn:hover {
+  background: #c91a1a;
+  box-shadow: 0 0 15px rgba(255,255,255,0.4);
+}
+
+/* ====== CARTES ====== */
+.cards {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+.cards li {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  text-align: center;
+  color: var(--blanc);
+  box-shadow: 0 0 10px rgba(0,0,0,0.4);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.cards li:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+
+/* ====== FORMULAIRE ====== */
+input, textarea {
+  width: 100%;
+  margin: 0.5rem 0;
+  padding: 0.8rem;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 0.5rem;
+  background: rgba(0,0,0,0.4);
+  color: var(--blanc);
+}
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--rouge);
+  box-shadow: 0 0 10px rgba(255,255,255,0.3);
+}
+
+/* ====== FOOTER ====== */
+footer {
+  text-align: center;
+  color: rgba(255,255,255,0.6);
+  font-size: 0.9rem;
+  padding: 2rem 0;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ====== Localisation / Map ====== */
+#localisation { margin-top: 2rem; }
+#localisation h3 { margin-bottom: .5rem; }
+
+.map-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;         /* garde la carte responsive */
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: 0 0 25px rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.map-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.map-actions { text-align: center; margin-top: .75rem; }
