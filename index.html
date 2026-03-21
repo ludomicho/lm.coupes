@@ -1,114 +1,209 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>LM.Coupes</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Administration — LM Coupes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Raleway:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
 </head>
 <body>
-  <header class="container">
-    <h1>LM.Coupes</h1>
-    <nav>
-      <a href="#services">Services</a>
-      <a href="#a-propos">À propos</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
 
-  <main class="container">
-    <section id="hero">
-      <h2>Coupe & Barbe — sur rendez-vous</h2>
-      <p>Qualité pro, au meilleur prix.</p>
-      <a class="btn" href="https://calendly.com/ludovikmichaud/" target="_blank" rel="noopener">
-        Prendre rendez-vous
-      </a>
-    </section>
-
-    <section id="services">
-  <h3>Services</h3>
-  <ul class="cards">
-    <li>
-      <strong>Coupe</strong> — 30 min — <strong>30 $</strong><br>
-      <p>Classique ou moderne, à toi de choisir. Finition nette, propre et précise.</p>
-      <a href="https://calendly.com/ludovikmichaud/coupe" target="_blank" rel="noopener" class="btn" style="margin-top:0.5rem;">
-        Réserver une Coupe
-      </a>
-    </li>
-
-    <li>
-      <strong>Refresher (Barbe / Line Up)</strong> — 15 min — <strong>20 $</strong><br>
-      <p>Pour un quick refresher : line up, fade clean, mais pas de ciseaux. ✂️💨</p>
-      <a href="https://calendly.com/ludovikmichaud/refresher" target="_blank" rel="noopener" class="btn" style="margin-top:0.5rem;">
-        Réserver un Refresher
-      </a>
-    </li>
-
-    <li>
-      <strong>Coupe + Barbe</strong> — 1 h — <strong>35 $</strong><br>
-      <p>Combo complet — coupe fraîche, barbe nette, et un flow garanti. 😎</p>
-      <a href="https://calendly.com/ludovikmichaud/" target="_blank" rel="noopener" class="btn" style="margin-top:0.5rem;">
-        Réserver Coupe + Barbe
-      </a>
-    </li>
-  </ul>
-</section>
-
-
-    <section id="a-propos">
-      <h3>À propos</h3>
-      <p>Je suis étudiant barbier, mais t’inquiète — je suis déjà meilleur que ton barbier actuel.
-Ça fait plus de 4 ans que je coupe des cheveux, déja presque 2 que je suis un vrai pro.
-Compréhensif, chill, et toujours prêt à sortir une coupe qui parle d’elle-même.
-<p><p></p>
-
-Ce texte ? Ouais, c’est ChatGPT qui l’a pondu.
-Parce que pendant qu’il tapait sur un clavier, moi je faisais un fade.</p>
-    </section>
-
-    <section id="contact">
-      <h3>Contact</h3>
-      <p style="font-size:1.2rem; text-align:center;">
-        📞 <strong>Appelle-moi ou écris-moi :</strong><br>
-        <a href="tel:+15145551234" class="btn" style="margin-top:0.5rem;">
-          +1 (819)-918-9678
-        </a>
-      </p>
-
-      <div class="map-section">
-        <div class="map-container">
-          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2794.0561659737263!2d-73.59164572365218!3d45.52204697107509!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4cc91a3d25ccab47%3A0x20461b0b71b1d4b7!2s4815%20Rue%20Saint-Urbain%2C%20Montr%C3%A9al%2C%20QC!5e0!3m2!1sfr!2sca!4v1730667600000!5m2!1sfr!2sca"
-            width="100%"
-            height="250"
-            style="border:0;"
-            allowfullscreen=""
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade">
-          </iframe>
-        </div>
-
-        <div class="map-text">
-          <h4>📍 Adresse</h4>
-          <p><strong>4815 Rue Saint-Urbain</strong><br>Montréal, QC</p>
-          <p>
-            Situé <strong>proche du centre-ville de Montréal</strong>, entre le Plateau et le Mile-End,<br>
-            à quelques minutes du <strong>métro Mont-Royal</strong> et du <strong>métro Laurier</strong>.
-          </p>
-          <a
-            href="https://www.google.com/maps/dir/?api=1&destination=4815+Rue+Saint-Urbain,+Montréal,+QC"
-            target="_blank"
-            rel="noopener"
-            class="btn"
-            style="background:#a80d0d; color:white;">
-            Ouvrir dans Google Maps
-          </a>
-        </div>
+  <!-- LOGIN SCREEN -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="login-logo">
+        <span class="logo-lm">LM</span>
+        <span class="logo-coupes">COUPES</span>
       </div>
-    </section>
-  </main>
+      <p class="login-subtitle">Administration</p>
+      <div class="login-divider"></div>
+      <form id="loginForm" class="login-form">
+        <div class="login-field">
+          <label for="adminPassword">Mot de passe</label>
+          <input type="password" id="adminPassword" name="password"
+            placeholder="••••••••" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="btn-login" id="loginBtn">Connexion</button>
+        <p id="loginError" class="login-error" hidden></p>
+      </form>
+    </div>
+  </div>
 
-  <footer class="container small">© <span id="year"></span> LM.Coupes</footer>
-  <script src="script.js"></script>
+  <!-- ADMIN DASHBOARD -->
+  <div id="adminApp" class="admin-app" hidden>
+
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+      <button class="admin-hamburger" id="adminHamburger">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="mobile-header-brand">
+        <span class="logo-lm">LM</span>
+        <span class="logo-coupes">COUPES</span>
+      </div>
+    </header>
+
+    <!-- Overlay for mobile sidebar -->
+    <div class="sidebar-overlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <span class="logo-lm">LM</span>
+        <span class="logo-coupes">COUPES</span>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tab="bookings">
+          <span class="nav-icon">📋</span>
+          <span class="nav-label">Réservations</span>
+        </button>
+        <button class="nav-item" data-tab="availability">
+          <span class="nav-icon">🗓</span>
+          <span class="nav-label">Disponibilités</span>
+        </button>
+        <button class="nav-item" data-tab="blocked">
+          <span class="nav-icon">🚫</span>
+          <span class="nav-label">Dates bloquées</span>
+        </button>
+        <button class="nav-item" data-tab="settings">
+          <span class="nav-icon">⚙</span>
+          <span class="nav-label">Paramètres</span>
+        </button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="btn-logout" id="logoutBtn">
+          <span>↩</span> Déconnexion
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+
+      <!-- TAB: Réservations -->
+      <section class="tab-panel active" id="tab-bookings">
+        <div class="panel-header">
+          <h2 class="panel-title">Réservations</h2>
+          <div class="panel-actions">
+            <input type="date" id="dateFilter" class="input-date" />
+            <button class="btn-all" id="showAllBtn">Toutes</button>
+          </div>
+        </div>
+        <div class="stats-row">
+          <div class="stat-card">
+            <span class="stat-value" id="statToday">—</span>
+            <span class="stat-label">Aujourd'hui</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="statWeek">—</span>
+            <span class="stat-label">Cette semaine</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="statTotal">—</span>
+            <span class="stat-label">Total</span>
+          </div>
+        </div>
+        <div id="bookingsList" class="bookings-list">
+          <div class="loading">Chargement...</div>
+        </div>
+      </section>
+
+      <!-- TAB: Disponibilités -->
+      <section class="tab-panel" id="tab-availability">
+        <div class="panel-header">
+          <h2 class="panel-title">Disponibilités</h2>
+          <button class="btn-save" id="saveAvailabilityBtn">Enregistrer</button>
+        </div>
+        <p class="panel-desc">
+          Définissez les jours d'ouverture et les horaires du salon.
+          Les créneaux sont générés toutes les 30 minutes.
+        </p>
+        <div id="availabilityGrid" class="availability-grid">
+          <div class="loading">Chargement...</div>
+        </div>
+      </section>
+
+      <!-- TAB: Dates bloquées -->
+      <section class="tab-panel" id="tab-blocked">
+        <div class="panel-header">
+          <h2 class="panel-title">Dates bloquées</h2>
+        </div>
+        <div class="add-blocked-form">
+          <div class="add-blocked-row">
+            <input type="date" id="blockedDateInput" class="input-date" />
+            <input type="text" id="blockedReasonInput" class="input-text" placeholder="Raison (optionnel)" />
+            <button class="btn-block" id="addBlockedBtn">Bloquer ce jour</button>
+          </div>
+          <p id="blockedError" class="inline-error" hidden></p>
+        </div>
+        <div id="blockedList" class="blocked-list">
+          <div class="loading">Chargement...</div>
+        </div>
+      </section>
+
+      <!-- TAB: Paramètres -->
+      <section class="tab-panel" id="tab-settings">
+        <div class="panel-header">
+          <h2 class="panel-title">Paramètres</h2>
+        </div>
+
+        <div class="settings-section">
+          <h3 class="settings-section-title">Google Calendar</h3>
+          <p class="settings-desc">
+            Connectez votre Google Calendar pour que les réservations et dates bloquées
+            y apparaissent automatiquement.
+          </p>
+
+          <div class="gcal-setup-steps">
+            <p class="settings-hint" style="margin-bottom:14px">
+              <strong style="color:var(--gold)">Comment obtenir un Client ID :</strong>
+            </p>
+            <ol class="settings-hint" style="padding-left:18px;margin-bottom:16px;line-height:2">
+              <li>Allez sur <a href="https://console.cloud.google.com/projectcreate" target="_blank">Google Cloud Console</a> et créez un projet</li>
+              <li>Allez dans <a href="https://console.cloud.google.com/apis/library/calendar-json.googleapis.com" target="_blank">API Library</a> et activez <strong>Google Calendar API</strong></li>
+              <li>Allez dans <a href="https://console.cloud.google.com/apis/credentials/consent" target="_blank">OAuth consent screen</a>, choisissez "External", remplissez le nom et email</li>
+              <li>Allez dans <a href="https://console.cloud.google.com/apis/credentials" target="_blank">Credentials</a> → <strong>Create Credentials → OAuth client ID</strong></li>
+              <li>Type: <strong>Web application</strong></li>
+              <li>Ajoutez votre URL de site dans <strong>Authorized JavaScript origins</strong> (ex: <code>https://votre-user.github.io</code>)</li>
+              <li>Copiez le <strong>Client ID</strong> et collez-le ci-dessous</li>
+            </ol>
+          </div>
+
+          <div class="gcal-setup">
+            <div class="form-group-inline">
+              <label for="gcalClientId">Google Client ID</label>
+              <input type="text" id="gcalClientId" class="input-text gcal-input"
+                placeholder="123456789-xxxxx.apps.googleusercontent.com" />
+            </div>
+          </div>
+
+          <div class="settings-actions">
+            <span id="gcalConnectionStatus" class="gcal-conn-status">🔴 Non connecté</span>
+            <button class="btn-test-gcal" id="connectGcalBtn">🔌 Connecter Google Calendar</button>
+            <button class="btn-block" id="disconnectGcalBtn" style="display:none;background:var(--border-2)">
+              Déconnecter
+            </button>
+          </div>
+          <div id="gcalStatus" class="gcal-status" hidden></div>
+        </div>
+
+        <div class="settings-divider"></div>
+
+        <div class="settings-section">
+          <h3 class="settings-section-title">Navigation</h3>
+          <a href="index.html" class="btn-back-site">← Retour au site</a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Google API scripts -->
+  <script src="https://apis.google.com/js/api.js" async defer></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="admin.js"></script>
 </body>
 </html>
