@@ -26,7 +26,7 @@ const i18n = {
     'book.sub':'Simple, rapide, sans tracas. Choisissez votre service, votre créneau et c\'est réservé.',
     'step1.label':'Service','step2.label':'Date','step3.label':'Heure','step4.label':'Infos',
     'step1.title':'Choisissez votre service','step2.title':'Choisissez une date','step3.title':'Choisissez un horaire','step4.title':'Vos informations',
-    'bs1.name':'Coupe','bs1.meta':'30 min · 30$','bs2.name':'Coupe + Barbe','bs2.meta':'60 min · 35$',
+    'bs1.name':'Coupe','bs1.meta':'30 min · 35$','bs2.name':'Coupe + Barbe','bs2.meta':'60 min · 40$',
     'btn.next':'Continuer →','btn.back':'← Retour','btn.confirm':'Confirmer la Réservation ✓',
     'cal.sun':'Dim','cal.mon':'Lun','cal.tue':'Mar','cal.wed':'Mer','cal.thu':'Jeu','cal.fri':'Ven','cal.sat':'Sam',
     'time.am':'Matin','time.pm':'Après-midi',
@@ -66,7 +66,7 @@ const i18n = {
     'book.sub':'Simple, quick, hassle-free. Choose your service, your slot and you\'re booked.',
     'step1.label':'Service','step2.label':'Date','step3.label':'Time','step4.label':'Info',
     'step1.title':'Choose your service','step2.title':'Choose a date','step3.title':'Choose a time','step4.title':'Your information',
-    'bs1.name':'Haircut','bs1.meta':'30 min · $30','bs2.name':'Cut + Beard','bs2.meta':'60 min · $35',
+    'bs1.name':'Haircut','bs1.meta':'30 min · $35','bs2.name':'Cut + Beard','bs2.meta':'60 min · $40',
     'btn.next':'Continue →','btn.back':'← Back','btn.confirm':'Confirm Booking ✓',
     'cal.sun':'Sun','cal.mon':'Mon','cal.tue':'Tue','cal.wed':'Wed','cal.thu':'Thu','cal.fri':'Fri','cal.sat':'Sat',
     'time.am':'Morning','time.pm':'Afternoon',
@@ -143,6 +143,14 @@ document.addEventListener('DOMContentLoaded', () => {
   applyTranslations();
 });
 
+/* ===== PRICING ===== */
+const PRICE_CHANGE_DATE = '2026-12-10';
+function getServicePrice(service, dateStr) {
+  const useNew = !dateStr || dateStr >= PRICE_CHANGE_DATE;
+  if (service === 'Coupe + Barbe') return useNew ? 40 : 35;
+  return useNew ? 35 : 30;
+}
+
 /* ===== BOOKING WIDGET ===== */
 let booking = { service: null, price: null, duration: null, date: null, time: null };
 let calYear, calMonth;
@@ -213,6 +221,7 @@ function changeMonth(dir) {
 
 function selectDate(dateStr) {
   booking.date = dateStr;
+  if (booking.service) booking.price = getServicePrice(booking.service, dateStr);
   renderCalendar();
   const btn = document.getElementById('nextStep2');
   if (btn) btn.disabled = false;
@@ -267,7 +276,8 @@ function submitBooking(e) {
   // Save to localStorage (CRM)
   const clients = JSON.parse(localStorage.getItem('lmcoupes_clients') || '[]');
   let client = clients.find(c => c.email === email);
-  const appt = { service: booking.service, price: booking.price, date: booking.date, time: booking.time, note };
+  const price = getServicePrice(booking.service, booking.date);
+  const appt = { service: booking.service, price, date: booking.date, time: booking.time, note };
   if (client) {
     client.appointments.push(appt);
   } else {

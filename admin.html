@@ -23,7 +23,7 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: 'Raleway', sans-serif;
-    background: radial-gradient(circle at top left, #770000, #2b0000 70%);
+    background: radial-gradient(ellipse at 15% 0%, #c02020 0%, #7a0d0d 35%, #3d0505 100%);
     min-height: 100vh;
     color: var(--blanc);
     font-size: 14px;
@@ -35,8 +35,8 @@
     min-height: 100vh;
   }
   .login-card {
-    background: rgba(0,0,0,0.5);
-    border: 1px solid var(--bordure);
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
     border-radius: 16px;
     padding: 48px 40px;
     width: 100%; max-width: 380px;
@@ -72,8 +72,8 @@
   /* ===== DASHBOARD ===== */
   #dashboard { display: none; }
   .topbar {
-    background: rgba(0,0,0,0.5);
-    border-bottom: 1px solid var(--bordure);
+    background: rgba(0,0,0,0.3);
+    border-bottom: 1px solid rgba(255,255,255,0.15);
     padding: 14px 24px;
     display: flex; align-items: center; justify-content: space-between;
     position: sticky; top: 0; z-index: 100;
@@ -103,8 +103,8 @@
   /* Stats */
   .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
   .stat-card {
-    background: rgba(0,0,0,0.35);
-    border: 1px solid var(--bordure);
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.18);
     border-radius: 12px; padding: 20px 24px;
   }
   .stat-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--texte-secondaire); margin-bottom: 8px; }
@@ -118,7 +118,7 @@
   }
   .search-box input {
     width: 100%; padding: 10px 16px 10px 38px;
-    background: rgba(0,0,0,0.3); border: 1px solid var(--bordure);
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);
     border-radius: 8px; color: var(--blanc); font-size: 14px; font-family: inherit;
     outline: none; transition: border 0.2s;
   }
@@ -128,13 +128,13 @@
 
   /* Table */
   .table-wrap {
-    background: rgba(0,0,0,0.3); border: 1px solid var(--bordure); border-radius: 12px; overflow: hidden;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 12px; overflow: hidden;
   }
   .client-table { width: 100%; border-collapse: collapse; }
   .client-table th {
     padding: 12px 16px; text-align: left; font-size: 10px; letter-spacing: 2px;
     text-transform: uppercase; color: var(--texte-secondaire);
-    border-bottom: 1px solid var(--bordure); background: rgba(0,0,0,0.2);
+    border-bottom: 1px solid rgba(255,255,255,0.15); background: rgba(0,0,0,0.15);
   }
   .client-table td { padding: 13px 16px; border-bottom: 1px solid rgba(255,255,255,0.05); }
   .client-table tr:last-child td { border-bottom: none; }
@@ -156,7 +156,7 @@
   /* Detail panel */
   #detailPanel {
     position: fixed; top: 0; right: -440px; width: 420px; height: 100vh;
-    background: linear-gradient(180deg, #1a0000 0%, #0d0000 100%);
+    background: linear-gradient(180deg, #4a0a0a 0%, #2d0505 100%);
     border-left: 1px solid var(--bordure);
     z-index: 200; transition: right 0.3s ease;
     overflow-y: auto; display: flex; flex-direction: column;
@@ -165,7 +165,7 @@
   .panel-header {
     padding: 20px; border-bottom: 1px solid var(--bordure);
     display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0;
-    background: rgba(0,0,0,0.6); backdrop-filter: blur(8px);
+    background: rgba(60,5,5,0.85); backdrop-filter: blur(8px);
   }
   .panel-title { font-family: 'Playfair Display', serif; font-size: 18px; }
   .close-panel { background: none; border: none; color: var(--texte-secondaire); font-size: 20px; cursor: pointer; padding: 4px 8px; }
@@ -194,7 +194,7 @@
   }
   .modal-overlay.open { display: flex; }
   .modal {
-    background: linear-gradient(180deg, #1c0000, #100000);
+    background: linear-gradient(180deg, #4a0808, #2a0505);
     border: 1px solid var(--bordure); border-radius: 16px;
     padding: 32px; width: 100%; max-width: 440px;
   }
